@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Enter Your Details</h2>
+
+ <form name="userForm" action="/submit" method="POST" onsubmit="return validateForm()">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <input type="hidden" name="age" id="ageField">
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" id="dob" required>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <a href="/users.html">See all users</a>
+</div>
+
+<script>
+  function calculateAge(dob) {
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const month = today.getMonth() - birthDate.getMonth();
+
+    // If birthday hasn't happened this year, subtract 1.
+    if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  function validateForm() {
+    const name = document.forms["userForm"]["name"].value.trim();
+    const dob = document.forms["userForm"]["dob"].value;
+
+    if (name === "") {
+      alert("Name cannot be empty");
+      return false;
+    }
+
+    if (!dob) {
+      alert("Date of Birth is required");
+      return false;
+    }
+
+    const age = calculateAge(dob);
+
+    if (age < 0 || age > 120) {
+      alert("Invalid age calculated from DOB");
+      return false;
+    }
+
+    // Add age into a hidden field BEFORE submitting
+    document.getElementById("ageField").value = age;
+
+    return true;
+  }
+</script>
+
+
+<script>
+  function calculateAge(dob) {
+    const birthDate = new Date(dob + "T00:00:00");
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const month = today.getMonth() - birthDate.getMonth();
+
+    if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+
+    return age;
+  }
+
+  function validateForm() {
+    const name = document.forms["userForm"]["name"].value.trim();
+    const dob = document.forms["userForm"]["dob"].value;
+
+    if (name === "") {
+      alert("Name cannot be empty");
+      return false;
+    }
+
+    if (!dob) {
+      alert("Date of Birth is required");
+      return false;
+    }
+
+    const age = calculateAge(dob);
+
+    if (age < 0 || age > 120) {
+      alert("Invalid date of birth: age calculated incorrectly.");
+      return false;
+    }
+
+    // Put age into hidden field
+    document.getElementById("ageField").value = age;
+
+    return true;
+  }
+</script>
+
+<script>
+  // Set date limits for DOB input
+  window.onload = function() {
+    const dobField = document.getElementById("dob");
+
+    const today = new Date();
+
+    // Maximum date = today (no future dates)
+    const maxDate = today.toISOString().split("T")[0];
+
+    // Minimum date = 120 years ago
+    const minYear = today.getFullYear() - 120;
+    const minDate = new Date(minYear, today.getMonth(), today.getDate())
+                      .toISOString()
+                      .split("T")[0];
+
+    dobField.setAttribute("max", maxDate);
+    dobField.setAttribute("min", minDate);
+  };
+</script>
+
+
+
+</body>
+</html>
