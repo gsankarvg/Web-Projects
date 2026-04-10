@@ -1,12 +1,16 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Description
+This Movie App is designed to allow users to search and browse a vast collection of movies. Users can view movie details, ratings, and user reviews, as well as create their own lists of favorite films.
 
-Currently, two official plugins are available:
+## Features
+- Search for movies by title, genre, or release year
+- View detailed information about each movie including synopsis, cast, and trailer
+- Rate and review movies to share your opinions
+- Create and manage a personalized favorites list
+- Responsive design for both mobile and desktop users
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## SCREENSHOTS
+![Home-Page](public/Screenshot 2026-04-10 184534.png)
+![Search](public/Screenshot 2026-04-10 184636.png)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
